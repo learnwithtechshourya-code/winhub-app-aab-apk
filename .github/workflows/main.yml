@@ -12,11 +12,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'temurin'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -32,10 +35,11 @@ jobs:
           fi
 
       - name: Build Debug AAB
-        run: gradle :app:bundleDebug
+        run: gradle :app:bundleDebug --no-daemon
 
       - name: Upload AAB Artifact
         uses: actions/upload-artifact@v4
         with:
           name: winiso-hub-aab
           path: app/build/outputs/bundle/debug/app-debug.aab
+          if-no-files-found: error
