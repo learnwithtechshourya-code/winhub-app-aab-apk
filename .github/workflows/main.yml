@@ -14,6 +14,9 @@ jobs:
 
       - name: Verify project files
         run: |
+          if [ ! -f .env.example ]; then
+            touch .env.example
+          fi
           if [ ! -f app/google-services.json ]; then
             echo "::error::app/google-services.json is missing! Push your latest project from Google AI Studio to GitHub first."
             exit 1
